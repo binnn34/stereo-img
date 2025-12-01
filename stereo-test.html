@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stereo Pair Test</title>
+  <script type="module" src="./stereo-img.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 900px;
+      margin: 2em auto;
+      padding: 0 1em;
+    }
+    stereo-img {
+      width: 100%;
+      height: 500px;
+      display: block;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Stereo Pair 테스트</h1>
+  <p>im0.png (왼쪽) + im1.png (오른쪽)</p>
+
+  <stereo-img
+    src="./images/left.png"
+    src-right="./images/right.png"
+    type="pair">
+  </stereo-img>
+
+  <p>하단 버튼: L(왼쪽) / R(오른쪽) / ↔(위글) / 안경(애너글리프)</p>
+</body>
+</html>

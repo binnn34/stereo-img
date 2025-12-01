@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stereo Image 저장</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 1000px;
+      margin: 2em auto;
+      padding: 0 1em;
+    }
+    .preview {
+      margin: 20px 0;
+      border: 1px solid #ccc;
+    }
+    canvas {
+      display: block;
+      max-width: 100%;
+    }
+    .buttons {
+      margin: 20px 0;
+    }
+    button {
+      padding: 10px 20px;
+      margin-right: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    #status {
+      margin: 10px 0;
+      padding: 10px;
+      background: #f0f0f0;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Stereo Image 저장 도구</h1>
+
+  <h2>1. 이미지 선택</h2>
+  <p>
+    왼쪽 이미지: <input type="file" id="leftInput" accept="image/*">
+  </p>
+  <p>
+    오른쪽 이미지: <input type="file" id="rightInput" accept="image/*">
+  </p>
+
+  <div id="status">이미지를 선택하세요.</div>
+
+  <h2>2. 미리보기</h2>
+  <div class="preview">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <h2>3. 저장</h2>
+  <div class="buttons">
+    <button id="saveAnaglyph">애너글리프 PNG 저장</button>
+    <button id="saveWiggle">위글 GIF 저장</button>
+    <button id="saveSideBySide">좌우 나란히 PNG 저장</button>
+  </div>
+
+  <!-- 원본 이미지 로드용 (숨김) -->
+  <img id="leftImg" class="hidden">
+  <img id="rightImg" class="hidden">
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const leftImg = document.getElementById('leftImg');
+    const rightImg = document.getElementById('rightImg');
+    const status = document.getElementById('status');
+
+    let leftLoaded = false;
+    let rightLoaded = false;
+
+    // 이미지 로드 처리
+    document.getElementById('leftInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        leftImg.src = URL.createObjectURL(file);
+        leftImg.onload = () => {
+          leftLoaded = true;
+          checkAndRender();
+        };
+      }
+    });
+
+    document.getElementById('rightInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        rightImg.src = URL.createObjectURL(file);
+        rightImg.onload = () => {
+          rightLoaded = true;
+          checkAndRender();
+        };
+      }
+    });
+
+    function checkAndRender() {
+      if (leftLoaded && rightLoaded) {
+        status.textContent = '이미지 로드 완료! 애너글리프 미리보기 표시 중...';
+        renderAnaglyph();
+      } else if (leftLoaded) {
+        status.textContent = '왼쪽 이미지 로드됨. 오른쪽 이미지를 선택하세요.';
+      } else if (rightLoaded) {
+        status.textContent = '오른쪽 이미지 로드됨. 왼쪽 이미지를 선택하세요.';
+      }
+    }
+
+    // 애너글리프 렌더링 (Red-Cyan)
+    function renderAnaglyph() {
+      const width = leftImg.naturalWidth;
+      const height = leftImg.naturalHeight;
+
+      canvas.width = width;
+      canvas.height = height;
+
+      // 왼쪽 이미지 데이터 (Red 채널)
+      ctx.drawImage(leftImg, 0, 0);
+      const leftData = ctx.getImageData(0, 0, width, height);
+
+      // 오른쪽 이미지 데이터 (Cyan 채널)
+      ctx.drawImage(rightImg, 0, 0);
+      const rightData = ctx.getImageData(0, 0, width, height);
+
+      // 애너글리프 합성
+      const output = ctx.createImageData(width, height);
+      for (let i = 0; i < leftData.data.length; i += 4) {
+        // Red from left, Green+Blue from right
+        output.data[i] = leftData.data[i];         // R from left
+        output.data[i + 1] = rightData.data[i + 1]; // G from right
+        output.data[i + 2] = rightData.data[i + 2]; // B from right
+        output.data[i + 3] = 255;                   // Alpha
+      }
+
+      ctx.putImageData(output, 0, 0);
+      status.textContent = '애너글리프 미리보기 완료!';
+    }
+
+    // 애너글리프 PNG 저장
+    document.getElementById('saveAnaglyph').addEventListener('click', () => {
+      if (!leftLoaded || !rightLoaded) {
+        alert('먼저 좌/우 이미지를 모두 선택하세요.');
+        return;
+      }
+      renderAnaglyph();
+      downloadCanvas('anaglyph.png');
+    });
+
+    // 좌우 나란히 PNG 저장
+    document.getElementById('saveSideBySide').addEventListener('click', () => {
+      if (!leftLoaded || !rightLoaded) {
+        alert('먼저 좌/우 이미지를 모두 선택하세요.');
+        return;
+      }
+
+      const width = leftImg.naturalWidth;
+      const height = leftImg.naturalHeight;
+
+      canvas.width = width * 2;
+      canvas.height = height;
+
+      ctx.drawImage(leftImg, 0, 0);
+      ctx.drawImage(rightImg, width, 0);
+
+      downloadCanvas('side-by-side.png');
+
+      // 미리보기로 복원
+      renderAnaglyph();
+    });
+
+    // 위글 GIF 저장
+    document.getElementById('saveWiggle').addEventListener('click', () => {
+      if (!leftLoaded || !rightLoaded) {
+        alert('먼저 좌/우 이미지를 모두 선택하세요.');
+        return;
+      }
+
+      status.textContent = 'GIF 생성 중... 잠시 기다려주세요.';
+
+      const width = leftImg.naturalWidth;
+      const height = leftImg.naturalHeight;
+
+      // GIF.js 설정
+      const gif = new GIF({
+        workers: 2,
+        quality: 10,
+        width: width,
+        height: height,
+        workerScript: 'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js'
+      });
+
+      // 임시 캔버스
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = width;
+      tempCanvas.height = height;
+      const tempCtx = tempCanvas.getContext('2d');
+
+      // 왼쪽 프레임 추가
+      tempCtx.drawImage(leftImg, 0, 0);
+      gif.addFrame(tempCtx, { copy: true, delay: 150 });
+
+      // 오른쪽 프레임 추가
+      tempCtx.drawImage(rightImg, 0, 0);
+      gif.addFrame(tempCtx, { copy: true, delay: 150 });
+
+      gif.on('finished', (blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'wiggle.gif';
+        a.click();
+        URL.revokeObjectURL(url);
+        status.textContent = 'GIF 저장 완료!';
+      });
+
+      gif.render();
+    });
+
+    // 캔버스 다운로드
+    function downloadCanvas(filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      status.textContent = filename + ' 저장 완료!';
+    }
+  </script>
+</body>
+</html>

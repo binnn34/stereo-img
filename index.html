@@ -1,249 +1,99 @@
-<!-- 
-Copyright 2021 Google LLC
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    https://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License. 
--->
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
-  <title>Stereo image web component</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:creator" content="@steren">
-  <meta name="twitter:title" content="Stereo image web component">
-  <meta name="twitter:image" content="https://stereo-img.steren.fr/title.png">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Stereo image web component">
-  <meta property="og:image" content="https://stereo-img.steren.fr/title.png">
-
-  <script type="application/ld+json">
-  {
-    "@context": "http://schema.org",
-    "@type": "WebSite",
-    "author": "Steren Giannini",
-    "name": "Stereo image web component",
-    "image": "https://stereo-img.steren.fr/title.png"
-  }
-  </script>
-
-  <!-- Polyfill for WebXR -->
-  <script src='https://cdn.jsdelivr.net/npm/webxr-polyfill@latest/build/webxr-polyfill.js'></script>
-  <script>
-    window.polyfill = new WebXRPolyfill();
-  </script>
-
-  <script type="module" src="./stereo-img.js"></script>
-
-  <style>
-    html {
-      max-width: 70ch;
-      padding: 3em 1em;
-      margin: auto;
-      line-height: 1.75;
-      font-size: 1.25em;
-      font-family: sans-serif;
-    }
-
-    h1,h2,h3,h4,h5,h6 {
-      margin: 3em 0 1em;
-    }
-
-    p,ul,ol {
-      margin-bottom: 2em;
-    }
-
-    img, stereo-img {
-      width: 100%;
-      height: 400px;
-    }
-
-    .icon {
-      float: left;
-      margin-right: 1em;
-      width: 3em;
-      height: 3em;
-    }
-
-    pre {
-      overflow-x:auto;
-      font-size:0.8em;
-    }
-
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사이트 수리 중 - VIZINF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 50px 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+        }
+        .icon {
+            font-size: 80px;
+            margin-bottom: 25px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        h1 {
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        p {
+            color: #555;
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .youtube-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #FF0000;
+            color: white;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.3);
+        }
+        .youtube-btn:hover {
+            background: #cc0000;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 0, 0, 0.4);
+        }
+        .youtube-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+        .footer {
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
+<body>
+    <div class="container">
+        <div class="icon">🔧</div>
+        <h1>사이트 수리 중입니다</h1>
+        <p>더 나은 서비스를 위해 점검 중이에요.<br>유튜브 채널에서 저희 콘텐츠를 만나보세요!</p>
 
-<body id='dropbox'>
+        <a href="https://www.youtube.com/@vizinf1484" target="_blank" class="youtube-btn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            유튜브 채널 방문하기
+        </a>
 
-  <header>
-    <img src="icon.svg" alt="icon" class="icon">
-    <h1>&lt;stereo-img></h1>
-    <p>
-      A web component for stereo 3D pictures with VR support (<a href="https://github.com/steren/stereo-img">GitHub</a>).<br>
-      It supports VR Photos (VR180, Google Camera panorama, Cardboard camera), left-right, anaglyph...<br>
-      See <a href="https://stereo-viewer.com">stereo-viewer.com</a> for a stereo image viewer web app using this component.
-    </p>
-  </header>
-
-  <main>
-    <h2>Demo</h2>
-    <p>
-      <label for="input">Drag and drop or select your stereo pictures:</label>
-      <input type="file" id="input" multiple accept="image/*">
-    </p>
-    <p>
-      <label for="examples">Or try these:</label>
-      <select id="examples">
-        <option value='{"src": "examples/vr180-lenovo-mirage.vr.jpg", "type": "vr"}'>             Lenovo Mirage VR180</option>
-        <option value='{"src": "examples/pixel3xl.PANO.jpg", "type": "vr"}'>                      Google Camera Panorama</option>
-        <option value='{"src": "examples/walrus-360.top-bottom.jpg", "type": "top-bottom", "angle": 360}'>Google Camera panorama (top-bottom)</option>
-        <option value='{"src": "examples/kandao-qoocam-ego.jpg"}'>                                Kandao QooCam EGO 3D Camera (left-right)</option>
-        <option value='{"src": "examples/GOPR0.left-right.jpg", "type": "left-right"}'>           Go Pro hand made (left-right)</option>
-        <option value='{"src": "examples/canon-eos-r5-dual-fisheye.jpg"}'>                        Canon EOS RF5.2mm F2.8 Dual fisheye</option>
-        <option value='{"src": "examples/calf-vr180.jpg", "angle": 180}'>                         CALF VR180</option>
-        <option value='{"src": "examples/calf-left-right.jpg"}'>                                  CALF (left-right)</option>
-        <option value='{"src": "examples/insta360evo.jpg"}'>                                      Insta360 Evo</option>
-        <option value='{"src": "examples/stereograph.left-right.jpg", "type": "left-right"}'>     Stereograph from 1901</option>
-        <option value='{"src": "examples/wikipedia.anaglyph.jpg", "type": "anaglyph"}'>           Anaglyph</option>  
-        <option value='{"src": "examples/Panasonic-DMC-GX8-left.jpg", "src-right": "examples/Panasonic-DMC-GX8-right.jpg", "type": "pair"}'>Left / Right images</option>          
-      </select>
-    </p>
-
-    <stereo-img src="examples/vr180-lenovo-mirage.vr.jpg" type="vr"></stereo-img>
-    <button id="previous">Previous</button> <button id="next">Next</button> (or use left/right keyboard keys)
-
-    <p>These are best viewed in VR, click "Enter VR" if your device supports VR.</p>
-
-    <h2>Use it</h2>
-
-    <p>To add this viewer to your page or app:
-      <pre><code>
-&lt;script type="module" src="https://stereo-img.steren.fr/stereo-img.js">&lt;/script>
-&lt;stereo-img src="picture.vr.jpg">&lt;/stereo-img>
-      </code></pre>
-    </p>
-    <p>See <a href="https://github.com/steren/stereo-img?tab=readme-ov-file#attributes">optional element attributes</a>.</p>
-
-    <h2>For info</h2>
-
-    <p>Just for comparison, here is the same picture in a regular <code>&lt;img&gt;</code> element:</p>
-    <img src="examples/vr180-lenovo-mirage.vr.jpg" id="img-ref">
-
-  </main>
-
-  <script>
-    // On dropdown item selection, update <stereo-img>
-    const examples = document.getElementById('examples');
-    examples.addEventListener('change', (e) => {
-      const parsed = JSON.parse(e.target.value);
-      const src = parsed["src"];
-      const type = parsed["type"];
-      const angle = parsed["angle"];
-      const srcRight = parsed["src-right"];
-
-      const stereoImg = document.querySelector('stereo-img');
-      stereoImg.src = src;
-      if (srcRight) {
-        stereoImg.srcRight = srcRight;
-      } else {
-        stereoImg.srcRight = null;
-      }
-      if (type === undefined) {
-        stereoImg.type = null;
-      } else {
-        stereoImg.type = type;
-      }
-      if (angle === undefined) {
-        stereoImg.angle = 0;
-      } else {
-        stereoImg.angle = angle;
-      }
-
-      const img = document.getElementById('img-ref');
-      img.src = src;
-    });
-
-    function previous() {
-      const index = examples.selectedIndex;
-      if (index > 0) {
-        examples.selectedIndex = index - 1;
-        examples.dispatchEvent(new Event('change'));
-      }
-    }
-
-    function next() {
-      const index = examples.selectedIndex;
-      if (index < examples.options.length - 1) {
-        examples.selectedIndex = index + 1;
-        examples.dispatchEvent(new Event('change'));
-      }
-    }
-
-    document.getElementById('previous').addEventListener('click', previous);
-    document.getElementById('next').addEventListener('click', next);
-
-    // listen for arrow keypress and go to previous / next option in dropdown examples
-    document.addEventListener('keydown', (e) => {
-      if (e.keyCode == 37 || e.keyCode === 38) {
-        previous();
-      } else if (e.keyCode == 39 || e.keyCode === 40) {
-        next();
-      }
-    });
-
-    // Add selected files to dropdown
-    function handleFiles(files) {
-      for (let i = 0; i < files.length; i++) {
-        let file = files[i];
-        
-        if (!file.type.startsWith('image/')){ continue }
-        
-        let reader = new FileReader();
-        reader.onload = e => { processFile(e.target.result, file.name); };
-        reader.readAsDataURL(file);
-      }
-    }
-
-    // Add a URL to the dropdown
-    function processFile(url, name) {
-      const newOption = document.createElement("option");
-      newOption.value = JSON.stringify({ src: url });
-      newOption.text = name;
-      examples.appendChild(newOption);
-      examples.selectedIndex = examples.options.length - 1;
-      examples.dispatchEvent(new Event('change'));
-    }
-
-    document.getElementById("input").addEventListener("change", (e) => {
-      handleFiles(e.target.files);
-    }, false);
-
-    // Drag and drop
-    const dropzone = document.getElementById("dropbox");
-    dropzone.ondragover = dropzone.ondragenter = (e) => {
-      e.stopPropagation();
-      e.preventDefault();
-    }
-    dropzone.ondrop = (e) => {
-      e.stopPropagation();
-      e.preventDefault();
-      handleFiles(e.dataTransfer.files);
-    }
-  </script>
-
+        <p class="footer">VIZINF © 2024</p>
+    </div>
 </body>
-
 </html>
